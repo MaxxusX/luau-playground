@@ -46,7 +46,7 @@
 	let _refreshDiagnostics: typeof import("$lib/editor/setup.ts").refreshDiagnostics | null = null;
 	async function refreshDiagnostics() {
 		if (!_refreshDiagnostics) await setupModulePromise.promise;
-		_refreshDiagnostics();
+		_refreshDiagnostics!();
 	}
 
 	onMount(async () => {
