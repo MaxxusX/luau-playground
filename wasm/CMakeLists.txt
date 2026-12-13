@@ -219,6 +219,7 @@ if(EMSCRIPTEN)
         -sMIN_FIREFOX_VERSION=158
         -sMIN_SAFARI_VERSION=270200
         -sMIN_CHROME_VERSION=156
+        -sMIN_NODE_VERSION=-1
         -sPOLYFILL=0
         
         # Exported functions - includes BOTH execution and analysis
@@ -226,8 +227,8 @@ if(EMSCRIPTEN)
         -sEXPORTED_RUNTIME_METHODS=ccall
         
         # Optimization
-        -O0
-        #-O3
+        -sUSE_CLOSURE_COMPILER=1
+        -O3
         #-flto
         
         # Dead code elimination
