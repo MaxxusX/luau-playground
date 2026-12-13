@@ -208,11 +208,11 @@ if(EMSCRIPTEN)
         -sMIN_WEBGL_VERSION=0
         -sMAX_WEBGL_VERSION=0
         
-        -sSTRICT=1
+        #-sSTRICT=1
         -sIGNORE_MISSING_MAIN=0
         "-sINCOMING_MODULE_JS_API=[]"
         -sAUTO_JS_LIBRARIES=0
-        -sAUTO_NATIVE_LIBRARIES=0
+        #-sAUTO_NATIVE_LIBRARIES=0
         #-sALLOW_UNIMPLEMENTED_SYSCALLS=0
         -sEVAL_CTORS=1
         -sTEXTDECODER=2
