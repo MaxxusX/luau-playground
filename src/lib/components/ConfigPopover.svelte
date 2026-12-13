@@ -51,7 +51,7 @@
 
 	onMount(async () => {
 		_refreshDiagnostics = (await import("$lib/editor/setup.ts")).refreshDiagnostics;
-		setupModulePromise.resolve();
+		setupModulePromise.resolve(null);
 	});
 
 	function handleModeChange(mode: LuauMode) {
