@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from "svelte";
 	import {
 		settings,
 		type LuauMode,
@@ -9,7 +10,6 @@
 	} from "$lib/stores/settings.svelte.ts";
 	import Button from "$lib/components/Button.svelte";
 	import Icon from "$lib/icons/Icon.svelte";
-	import { refreshDiagnostics } from "$lib/editor/setup.ts";
 
 	const modeOptions: { value: LuauMode; label: string; description: string }[] = [
 		{ value: "strict", label: "Strict", description: "Full type checking" },
@@ -42,14 +42,26 @@
 		{ value: 3, label: "arm64", description: "arm64 native code" },
 	];
 
+	const setupModulePromise = Promise.withResolvers();
+	let _refreshDiagnostics: typeof import("$lib/editor/setup.ts").refreshDiagnostics | null = null;
+	await function refreshDiagnostics() {
+		if (!_refreshDiagnostics) await setupModulePromise.promise;
+		_refreshDiagnostics();
+	}
+
+	onMount(async () => {
+		_refreshDiagnostics = await import("$lib/editor/setup.ts").refreshDiagnostics;
+		setupModulePromise.resolve();
+	});
+
 	function handleModeChange(mode: LuauMode) {
 		settings.mode = mode;
-		setTimeout(() => refreshDiagnostics(), 50);
+		setTimeout(() => { refreshDiagnostics() }, 50);
 	}
 
 	function handleSolverChange(solver: SolverMode) {
 		settings.solver = solver;
-		setTimeout(() => refreshDiagnostics(), 50);
+		setTimeout(() => { refreshDiagnostics() }, 50);
 	}
 </script>
 
