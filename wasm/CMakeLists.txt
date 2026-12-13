@@ -229,7 +229,7 @@ if(EMSCRIPTEN)
         # Optimization
         -sUSE_CLOSURE_COMPILER=1
         -O3
-        #-flto
+        -flto
         
         # Dead code elimination
         -Wl,--gc-sections
