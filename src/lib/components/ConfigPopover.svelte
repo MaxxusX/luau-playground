@@ -44,13 +44,13 @@
 
 	const setupModulePromise = Promise.withResolvers();
 	let _refreshDiagnostics: typeof import("$lib/editor/setup.ts").refreshDiagnostics | null = null;
-	await function refreshDiagnostics() {
+	async function refreshDiagnostics() {
 		if (!_refreshDiagnostics) await setupModulePromise.promise;
 		_refreshDiagnostics();
 	}
 
 	onMount(async () => {
-		_refreshDiagnostics = await import("$lib/editor/setup.ts").refreshDiagnostics;
+		_refreshDiagnostics = (await import("$lib/editor/setup.ts")).refreshDiagnostics;
 		setupModulePromise.resolve();
 	});
 
