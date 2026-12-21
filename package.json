@@ -35,7 +35,7 @@
 		"oniguruma-to-es": "^4.3.6",
 		"prettier": "3.10.2",
 		"prettier-plugin-svelte": "4.2.0",
-		"svelte": "^5.60.2",
+		"svelte": "^5.63.0",
 		"svelte-check": "^4.8.0",
 		"tailwindcss": "^4.3.5",
 		"typescript": "^6.0.3",
