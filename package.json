@@ -41,11 +41,11 @@
 		"typescript": "^6.0.3",
 		"vite": "^8.4.2"
 	},
-	"packageManager": "pnpm@12.29.0",
+	"packageManager": "pnpm@12.31.0",
 	"devEngines": {
 		"packageManager": {
 			"name": "pnpm",
-			"version": "12.29.0",
+			"version": "12.31.0",
 			"onFail": "download"
 		},
 		"runtime": {
